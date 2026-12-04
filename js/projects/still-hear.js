@@ -79,7 +79,7 @@ window.projectsData.push({
       type: "text",
       content: "For the cover artwork, I emphasized the contrast between sound and silence, embodied by the Mother of Sound and the final boss. The composition follows a pyramidal structure, starting from the main character and naturally guiding the viewer's eye toward the two opposing figures in the background."
     },
-    { type: "image", url: "media/games/stillhear/boards/cover-art.webp", caption: "Cover art: grayscale studies and final illustration." },
+    { type: "image", url: "media/games/stillhear/cover-art.webp", caption: "Cover art: grayscale studies and final illustration." },
     { type: "text", size: "small", content: 'More on <a href="https://www.artstation.com/artwork/XanA8l">ArtStation</a>.' }
 
     // DA AGGIUNGERE: trailer/gameplay del gioco (blocco "video" o "embed" YouTube)
