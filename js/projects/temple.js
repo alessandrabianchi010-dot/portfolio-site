@@ -62,8 +62,8 @@ window.projectsData.push({
     },
 
     { type: "text", tag: "h3", content: "Final Render" },
+    { type: "image", url: "media/environments/temple/final-render-01.webp" },
     { type: "image", url: "media/environments/temple/final-render-02.webp" },
-    { type: "image", url: "media/environments/temple/final-render-03.webp" },
     { type: "text", size: "small", content: 'More on <a href="https://www.artstation.com/artwork/mO8rkY">ArtStation</a>.' }
   ]
 });
