@@ -1,7 +1,3 @@
-Ecco la guida definitiva, completa e dettagliata in formato Markdown (`README.md`). Questo manuale spiega passo dopo passo come gestire l'intero portfolio, aggiungere nuovi progetti, modificare quelli esistenti e personalizzare ogni singolo blocco senza dover scrivere codice HTML avanzato.
-
----
-
 # 📖 Manuale d'Uso: Gestione e Aggiornamento del Portfolio 3D
 
 **Artista:** Alessandra Bianchi (Concept & 3D Artist)
@@ -24,9 +20,13 @@ Prima di iniziare, ecco una panoramica di come è organizzato il tuo computer:
 ├── js/
 │   ├── main.js                 # Il motore del sito (NON va modificato)
 │   └── projects/               # 📂 Cartella dei tuoi progetti (QUI AGISCI!)
-│       ├── temple.js           # File del progetto Temple
-│       ├── creature.js         # File del progetto Creature Design
-│       └── skullpanda.js       # File del progetto Skullpanda
+│       ├── mulino.js
+│       ├── still-hear.js
+│       ├── creature-design.js
+│       ├── temple.js
+│       ├── marya-zaleska.js
+│       ├── patch-me.js
+│       └── destinazione-vacanze.js
 └── media/
     ├── me/
     │   └── profile.jpg         # La tua foto per la sezione "About Me"
@@ -96,11 +96,23 @@ window.projectsData.push({
 
 Nella proprietà `category` puoi inserire **solo una** di queste parole chiave esatte:
 
-* `"env"` → Per Environment Design
-* `"creature"` → Per Creature Design
-* `"character"` → Per Character Design
-* `"game"` → Per Character Design
-* `"B2B"` → Per Game Bluvacanze
+* `"env"` → Environment Design
+* `"creature"` → Creature Design
+* `"character"` → Character Design
+* `"asset"` → 3D Assets / Props
+* `"game"` → Giochi
+* `"B2B"` → Lavori per clienti (es. Bluvacanze)
+* `"jam"` → Game Jam
+
+I filtri senza progetti vengono nascosti in automatico.
+
+### ⚙️ Campi opzionali utili
+
+* `order`: posizione nella griglia (1 = primo). Se manca si usa `id`.
+* `slug`: il nome nel link diretto, es. `"mulino"` → `tuosito.it/#project/mulino`. Se manca viene creato dal titolo. **Questo link si può mandare a chiunque e apre direttamente il progetto.**
+* `draft: true`: nasconde il progetto senza toglierlo da `index.html`.
+* `coverPosition`: quale parte della copertina mostrare nella card, es. `"30% center"`.
+* Un progetto senza `title`, `coverImage` o `category` viene nascosto automaticamente (così una scheda vuota non finisce online).
 
 ---
 
@@ -190,25 +202,86 @@ Per affiancare automaticamente 2 o più immagini in una griglia pulita ed elegan
 
 ---
 
-### D. Blocco Visore 3D Marmoset (`type: "embed"` con viewer.html)
+Puoi anche usare oggetti con didascalia: `{ url: "media/...webp", caption: "Blockout" }`.
+Aggiungi `fit: "contain"` per non tagliare le immagini (utile per tavole con testo).
+Cliccando un'immagine nel sito si apre ingrandita.
 
-Per inserire un modello 3D interattivo in tempo reale esportato da Marmoset Toolbag (`.mview`).
+---
 
-* **Come fare:** Metti il file `.mview` e il file `viewer.html` nella cartella del progetto, quindi inserisci questo blocco:
+### D. Blocco Visore 3D Marmoset (`type: "marmoset"`)
+
+Per un modello 3D interattivo esportato da Marmoset Toolbag (`.mview`). Il visore si carica solo quando il visitatore preme il pulsante, così il sito resta veloce.
+
 ```javascript
 {
-  type: "embed",
-  url: "media/nome-progetto/viewer.html",
+  type: "marmoset",
+  url: "media/nome-progetto/modello.mview",
+  poster: "media/nome-progetto/render.webp", // immagine mostrata prima del caricamento
   height: "550px"
 }
-
 ```
+
+---
+
+### D2. Blocco Video (`type: "video"`)
+
+Per video MP4 (showcase, timelapse, turntable).
+
+```javascript
+{
+  type: "video",
+  url: "media/nome-progetto/showcase.mp4",
+  poster: "media/nome-progetto/cover.webp",
+  caption: "Real-time showcase in Unreal Engine 5.",
+  autoplay: true // true = parte da solo, muto e in loop (tipo GIF). false = con i controlli
+}
+```
+
+⚠️ Non caricare file `.mov` direttamente: Firefox spesso non li riproduce e pesano molto. Convertili in MP4 (H.264) — vedi sezione 9.
 
 
 
 ---
 
+### D2b. Carosello (`type: "carousel"`)
+
+Immagini una alla volta, scorribili con le frecce (anche con le frecce della tastiera e con lo swipe sul telefono). Dopo l'ultima ricomincia dalla prima.
+
+```javascript
+{
+  type: "carousel",
+  images: [
+    { url: "media/environments/mulino/CloseUp01.webp", caption: "Close-up 1" },
+    { url: "media/environments/mulino/CloseUp02.webp", caption: "Close-up 2" },
+    "media/environments/mulino/CloseUp03.webp"
+  ]
+}
+```
+
+---
+
+### D3. Pulsanti / Link (`type: "links"`)
+
+Per link alla build del gioco (Google Drive, itch.io, Steam…).
+
+```javascript
+{
+  type: "links",
+  items: [
+    { label: "Download the game (Windows)", url: "https://drive.google.com/...", icon: "fa-solid fa-download" },
+    { label: "Play on itch.io", url: "https://....itch.io/...", icon: "fa-brands fa-itch-io" }
+  ],
+  note: "Windows build, about 2 GB."
+}
+```
+
+⚠️ Non mettere i file .zip/.exe delle build dentro il repository: GitHub blocca i file sopra i 100 MB e il sito diventerebbe pesantissimo. Meglio Drive o itch.io.
+
+---
+
 ### E. Blocco Sketchfab / YouTube (`type: "embed"`)
+
+Per YouTube usa l'indirizzo `https://www.youtube-nocookie.com/embed/ID_VIDEO` e `ratio: "16/9"` al posto di `height`, così il video si adatta a qualsiasi schermo.
 
 Per incorporare modelli da Sketchfab o video dimostrativi da YouTube.
 
@@ -282,6 +355,19 @@ python -m http.server
 3. Apri il tuo browser (Chrome, Firefox, Edge) e vai all'indirizzo:
 👉 **`http://localhost:8000`**
 4. Per spegnere il server quando hai finito, torna sul terminale e premi la combinazione di tasti **`Ctrl + C`**.
+
+---
+
+## 🗜️ 9. Peso di immagini e video (importante per la velocità)
+
+* **Immagini:** formato `.webp`, larghezza massima **1920px**, qualità 80. Una tavola dovrebbe pesare 100–300 KB.
+* **Copertine delle card:** bastano 1000–1200px di larghezza.
+* **Video:** MP4 H.264, senza audio se non serve, max 1080p. Con ffmpeg:
+```bash
+ffmpeg -i input.mov -an -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart output.mp4
+```
+* **Nomi dei file:** meglio senza spazi (`blockout-01.webp` invece di `Screenshot 2026-10-14 124317.webp`).
+* **Privacy:** non mettere numero di telefono o indirizzo nel sito, e non lasciare dati personali nei nomi dei file o nei metadati.
 
 ---
 
