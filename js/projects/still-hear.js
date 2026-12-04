@@ -23,8 +23,17 @@ window.projectsData.push({
       items: [ { label: "Download the game (Windows)", url: "https://drive.google.com/drive/folders/1xmi4Ih9OvyaN_XF0l00clxVk14CIXEbM?usp=sharing", icon: "fa-solid fa-download" } ],
       note: "Windows build"
     },
-    { type: "image", url: "media/games/stillhear/screen-01.webp", caption: "In-game screenshot." },
-
+    { type: "text", tag: "h3", content: "In Game Screenshot" },
+    {
+      type: "carousel",
+      images: [
+        { url: "media/games/stillhear/game-screenshot/Screen05.webp", caption: "Starting Game Cinematic" },     
+        { url: "media/games/stillhear/game-screenshot/Screen03.webp", caption: "Cave Enviroment" },
+        { url: "media/games/stillhear/game-screenshot/Screen02.webp", caption: "Ruins Enviroment" },
+        { url: "media/games/stillhear/game-screenshot/Screen04.webp", caption: "Puzzle Traps" },
+        { url: "media/games/stillhear/game-screenshot/Screen01.webp", caption: "Opening Door Cinematic" }
+      ]
+    },
     { type: "text", tag: "h3", content: "Character Design: Keepo" },
     {
       type: "text",
