@@ -8,7 +8,7 @@ window.projectsData.push({
   category: "B2B", // env, creature, character, game, B2B, jam
   categoryLabel: "Mobile Game · Client Work",
   software: "", // TODO: es. Unity, Photoshop, Illustrator
-  coverImage: "media/bluvacanze/destinazione-vacanze/gameplay.webp",
+  coverImage: "media/bluvacanze/destinazione-vacanze/card.webp", // copertina della card (16:10, 960x600)
   description: "A mobile game developed for the travel agency Bluvacanze, designed to entertain visitors on the agency's website while encouraging them to explore new travel destinations.",
 
   contentBlocks: [

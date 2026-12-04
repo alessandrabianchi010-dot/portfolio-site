@@ -10,7 +10,7 @@ window.projectsData.push({
   category: "env", // env, creature, character, game, B2B, jam
   categoryLabel: "Environment Design",
   software: "Maya, ZBrush, Substance Painter, Unreal Engine 5",
-  coverImage: "media/environments/mulino/cover.webp",
+  coverImage: "media/environments/mulino/card.webp", // copertina della card (16:10, 960x600)
   description: "A stylized, hand-painted 3D environment based on an original concept by Lok Du: a small watermill tower standing on a sandy island, surrounded by soft pastel cacti and the open sea.",
 
   contentBlocks: [

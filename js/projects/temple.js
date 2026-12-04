@@ -8,7 +8,7 @@ window.projectsData.push({
   category: "env", // env, creature, character, game, B2B, jam
   categoryLabel: "Environment Design",
   software: "Maya, Unreal Engine 5.6, Ultra Dynamic Sky",
-  coverImage: "media/environments/temple/final-render-01.webp",
+  coverImage: "media/environments/temple/card.webp", // copertina della card (16:10, 960x600)
   description: "A personal project developing a realistic beauty corner within an abandoned temple setting, focusing on water shaders, volumetric fog and lighting in Unreal Engine 5.6.",
 
   contentBlocks: [

@@ -8,8 +8,7 @@ window.projectsData.push({
   category: "character", // env, creature, character, game, B2B, jam
   categoryLabel: "Character Design",
   software: "Photoshop", // TODO: verificare
-  coverImage: "media/characters/marya-zaleska/cover.webp",
-  coverPosition: "30% center",
+  coverImage: "media/characters/marya-zaleska/card.webp", // copertina della card (16:10, 960x600)
   description: "A character redesign of Marya Zaleska from the 1936 movie \"Dracula's Daughter\", together with the concept of her bedroom.",
 
   contentBlocks: [

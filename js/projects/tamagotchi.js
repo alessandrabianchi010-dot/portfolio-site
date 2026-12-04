@@ -7,7 +7,7 @@ window.projectsData.push({
   category: "asset", // env, creature, character, asset, game, B2B, jam
   categoryLabel: "3D Asset",
   software: "Maya, Substance 3D Painter, Marmoset Toolbag",
-  coverImage: "media/props/tamagotchi/render-01.webp",
+  coverImage: "media/props/tamagotchi/card.webp", // copertina della card (16:10, 960x600)
   description: "A small personal project: a realistic 3D model of a Tamagotchi with its keychain, focusing on materials and texturing.",
 
   contentBlocks: [

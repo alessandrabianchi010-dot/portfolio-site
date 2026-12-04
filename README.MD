@@ -361,7 +361,7 @@ python -m http.server
 ## 🗜️ 9. Peso di immagini e video (importante per la velocità)
 
 * **Immagini:** formato `.webp`, larghezza massima **1920px**, qualità 80. Una tavola dovrebbe pesare 100–300 KB.
-* **Copertine delle card:** bastano 1000–1200px di larghezza.
+* **Copertine delle card:** file a parte chiamato `card.webp`, formato **16:10, 960×600 px**, con il soggetto centrato. La card lo mostra intero, senza tagli.
 * **Video:** MP4 H.264, senza audio se non serve, max 1080p. Con ffmpeg:
 ```bash
 ffmpeg -i input.mov -an -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart output.mp4

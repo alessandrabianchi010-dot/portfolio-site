@@ -8,7 +8,7 @@ window.projectsData.push({
   category: "creature", // env, creature, character, game, B2B, jam
   categoryLabel: "Creature Design",
   software: "ZBrush, Maya, Substance 3D Painter, Marmoset Toolbag, Photoshop",
-  coverImage: "media/creature/creature-design/cover.webp",
+  coverImage: "media/creature/creature-design/card.webp", // copertina della card (16:10, 960x600)
   description: "A personal project and my first foray into the world of creature design, spanning from the concept phase to the 3D realization of the animal.",
 
   contentBlocks: [

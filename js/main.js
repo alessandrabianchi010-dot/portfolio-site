@@ -77,7 +77,7 @@
       const img = el('img', {
         src: safeUrl(item.coverImage),
         alt: item.title,
-        width: 380, height: 240,
+        width: 960, height: 600,
         loading: i < 3 ? 'eager' : 'lazy',
         decoding: 'async'
       });

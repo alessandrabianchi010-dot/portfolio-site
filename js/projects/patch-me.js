@@ -8,7 +8,7 @@ window.projectsData.push({
   category: "game", // env, creature, character, game, B2B, jam
   categoryLabel: "Game · 3D Characters & UI",
   software: "Maya, Photoshop", // TODO: verificare (Substance Painter? motore di gioco?)
-  coverImage: "media/games/patch-me/cover.webp",
+  coverImage: "media/games/patch-me/card.webp", // copertina della card (16:10, 960x600)
   description: "Patch Me If You Can is a first-person game. The player is Voo Dude, a tailor who must hunt down his escaped voodoo dolls.",
 
   contentBlocks: [

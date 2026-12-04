@@ -8,7 +8,7 @@ window.projectsData.push({
   category: "character", // env, creature, character, game, B2B, jam
   categoryLabel: "Character Design & 3D",
   software: "Maya, ZBrush, Substance 3D Painter, Marmoset Toolbag, Photoshop",
-  coverImage: "media/characters/skull-panda/render-01.webp",
+  coverImage: "media/characters/skull-panda/card.webp", // copertina della card (16:10, 960x600)
   description: "A personal redesign of a Skullpanda designer toy, from 2D concept to a fully textured 3D collectible figure.",
 
   contentBlocks: [

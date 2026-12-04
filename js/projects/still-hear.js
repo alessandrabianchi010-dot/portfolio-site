@@ -8,7 +8,7 @@ window.projectsData.push({
   category: "game", // env, creature, character, game, B2B, jam
   categoryLabel: "Game · Character & Environment Art",
   software: "Photoshop, ZBrush, Maya, Substance 3D Painter, Marmoset Toolbag, Unreal Engine",
-  coverImage: "media/games/stillhear/cover-art.webp",
+  coverImage: "media/games/stillhear/card.webp", // copertina della card (16:10, 960x600)
   description: "Still Hear is a third-person puzzle-stealth adventure following Keepo, one of the last Sound Keepers, and Kee, his living precious heart, through a world where silence has swallowed everything.",
 
   contentBlocks: [
