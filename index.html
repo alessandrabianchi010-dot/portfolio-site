@@ -9,6 +9,14 @@
   <meta name="theme-color" content="#09090b">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
+  <!-- SICUREZZA: il browser carica solo script, font, immagini e video da queste fonti.
+       Se aggiungi un servizio esterno (es. embed Sketchfab, YouTube) va aggiunto qui. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://viewer.marmoset.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://viewer.marmoset.co; media-src 'self'; connect-src 'self' https://viewer.marmoset.co; frame-src https://www.youtube-nocookie.com https://sketchfab.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+
+  <!-- GOOGLE SEARCH CONSOLE: incolla qui il meta tag di verifica che ti dà Google -->
+  <meta name="google-site-verification" content="jKUgbEHpDLc14icWlRWiT9R2rZ27KKWjt4FSnids9_U"/>
+  
+
   <link rel="canonical" href="https://alessandrabianchi010-dot.github.io/portfolio-site/">
 
   <!-- Anteprima quando il link viene condiviso (LinkedIn, WhatsApp, ecc.)
@@ -22,6 +30,42 @@
   <meta property="og:image:width" content="1674">
   <meta property="og:image:height" content="942">
   <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Dati strutturati: aiutano Google a capire chi è e cosa fa -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://alessandrabianchi010-dot.github.io/portfolio-site/#person",
+        "name": "Alessandra Bianchi",
+        "jobTitle": "Concept & 3D Artist",
+        "description": "2D and 3D game artist: environment, character and creature design, hand-painted texturing, Unreal Engine.",
+        "url": "https://alessandrabianchi010-dot.github.io/portfolio-site/",
+        "image": "https://alessandrabianchi010-dot.github.io/portfolio-site/media/me/profile.webp",
+        "address": { "@type": "PostalAddress", "addressLocality": "Milan", "addressCountry": "IT" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Accademia di Belle Arti di Brera" },
+          { "@type": "EducationalOrganization", "name": "Digital Bros Game Academy" }
+        ],
+        "knowsAbout": ["3D modeling", "Concept art", "Environment design", "Character design", "Creature design", "Hand-painted texturing", "Unreal Engine", "Maya", "ZBrush", "Substance 3D Painter"],
+        "sameAs": [
+          "https://www.artstation.com/alessandra10",
+          "https://www.linkedin.com/in/alessandra-bianchi-11815337b/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://alessandrabianchi010-dot.github.io/portfolio-site/#website",
+        "url": "https://alessandrabianchi010-dot.github.io/portfolio-site/",
+        "name": "Alessandra Bianchi | Concept & 3D Artist",
+        "inLanguage": "en",
+        "author": { "@id": "https://alessandrabianchi010-dot.github.io/portfolio-site/#person" }
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' text-anchor='middle' fill='%23b5179e'%3EAB%3C/text%3E%3C/svg%3E">
 
@@ -78,6 +122,9 @@
       </div>
 
       <div class="projects-grid" id="projects-grid"></div>
+      <noscript>
+        <p class="empty-grid">This portfolio needs JavaScript to show the projects. You can also see them on <a href="https://www.artstation.com/alessandra10">ArtStation</a>.</p>
+      </noscript>
     </section>
 
     <!-- ABOUT SECTION -->
@@ -109,7 +156,7 @@
       <div class="contact-container">
         <p class="contact-lead">Interested in collaborating or discussing game development opportunities? Reach out!</p>
         <div class="contact-buttons">
-          <a href="mailto:alessandrabianchi010@gmail.com" class="btn"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Send Email</a>
+          <a href="#contact" data-email-user="alessandrabianchi010" data-email-domain="gmail.com" class="btn"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Send Email</a>
           <a href="https://www.linkedin.com/in/alessandra-bianchi-11815337b/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
           <a href="https://www.artstation.com/alessandra10" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-brands fa-artstation" aria-hidden="true"></i> ArtStation</a>
         </div>
@@ -140,14 +187,14 @@
   <!-- FOOTER -->
   <footer>
     <div class="resume-container">
-      <a href="cv/Alessandra Bianchi Resume.pdf" target="_blank" rel="noopener" class="btn btn--small">
+      <a href="cv/Alessandra%20Bianchi%20Resume.pdf" target="_blank" rel="noopener" class="btn btn--small">
         <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Resume / CV
       </a>
     </div>
     <div class="social-links">
       <a href="https://www.artstation.com/alessandra10" target="_blank" rel="noopener noreferrer" aria-label="ArtStation"><i class="fa-brands fa-artstation" aria-hidden="true"></i></a>
       <a href="https://www.linkedin.com/in/alessandra-bianchi-11815337b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-      <a href="mailto:alessandrabianchi010@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+      <a href="#contact" data-email-user="alessandrabianchi010" data-email-domain="gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
     </div>
     <p class="copyright">© <span id="year">2026</span> Alessandra Bianchi. All rights reserved.</p>
   </footer>

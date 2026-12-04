@@ -131,7 +131,7 @@
     if (!src) return null;
     const img = el('img', {
       src: src,
-      alt: caption || opts.alt || 'Project visual',
+      alt: caption ? (opts.alt ? opts.alt + ' — ' + caption : caption) : (opts.alt || 'Project visual'),
       loading: 'lazy',
       decoding: 'async',
       className: 'zoomable'
@@ -162,18 +162,18 @@
     },
 
     // 2. IMMAGINE SINGOLA
-    image(block) {
-      return figure(block.url, block.caption, { width: block.width, align: block.align || 'center' });
+    image(block, ctx) {
+      return figure(block.url, block.caption, { width: block.width, align: block.align || 'center', alt: ctx.title });
     },
 
     // 3. GRIGLIA IMMAGINI — images: ["url", ...] oppure [{url, caption}, ...]
-    'image-grid'(block) {
+    'image-grid'(block, ctx) {
       const grid = el('div', { className: 'block-grid' + (block.fit === 'contain' ? ' block-grid--contain' : '') });
       if (block.columns) grid.style.setProperty('--cols', block.columns);
       (block.images || []).forEach(item => {
         const url = typeof item === 'string' ? item : item.url;
         const cap = typeof item === 'string' ? '' : item.caption;
-        const f = figure(url, cap, { fit: block.fit });
+        const f = figure(url, cap, { fit: block.fit, alt: ctx.title });
         if (f) grid.appendChild(f);
       });
       return grid;
@@ -219,14 +219,14 @@
     },
 
     // 6. CAROSELLO — immagini scorribili con frecce (anche swipe su telefono)
-    carousel(block) {
+    carousel(block, ctx) {
       const items = (block.images || []).map(it => typeof it === 'string' ? { url: it } : it)
         .filter(it => safeUrl(it.url));
       if (!items.length) return null;
 
       const track = el('div', { className: 'carousel-track', tabindex: '0', 'aria-label': block.label || 'Image carousel' });
       items.forEach((it, i) => {
-        const f = figure(it.url, it.caption, {});
+        const f = figure(it.url, it.caption, { alt: ctx.title + ' — image ' + (i + 1) });
         f.classList.add('carousel-slide');
         f.setAttribute('aria-label', (i + 1) + ' / ' + items.length);
         track.appendChild(f);
@@ -343,7 +343,7 @@
     desc.textContent = project.description || '';
     desc.hidden = !project.description;
 
-    const ctx = { cleanup: modalState.cleanup };
+    const ctx = { cleanup: modalState.cleanup, title: project.title };
     (project.contentBlocks || []).forEach(block => {
       const render = renderers[block.type];
       if (!render) { console.warn('[portfolio] Tipo di blocco sconosciuto:', block.type); return; }
@@ -440,6 +440,11 @@
     window.addEventListener('hashchange', syncWithHash);
     window.addEventListener('popstate', syncWithHash);
     syncWithHash();
+
+    // Email: l'indirizzo non è scritto nell'HTML, così i bot che raccolgono email per lo spam non lo trovano
+    document.querySelectorAll('[data-email-user]').forEach(a => {
+      a.href = 'mailto:' + a.dataset.emailUser + '@' + a.dataset.emailDomain;
+    });
 
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
