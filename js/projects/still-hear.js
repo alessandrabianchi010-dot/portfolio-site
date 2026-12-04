@@ -27,11 +27,11 @@ window.projectsData.push({
     {
       type: "carousel",
       images: [
-        { url: "media/games/stillhear/game-screenshot/Screen05.webp", caption: "Starting Game Cinematic" },     
-        { url: "media/games/stillhear/game-screenshot/Screen03.webp", caption: "Cave Enviroment" },
+        { url: "media/games/stillhear/game-screenshot/Screen01.webp", caption: "Cave Enviroment" },
         { url: "media/games/stillhear/game-screenshot/Screen02.webp", caption: "Ruins Enviroment" },
-        { url: "media/games/stillhear/game-screenshot/Screen04.webp", caption: "Puzzle Traps" },
-        { url: "media/games/stillhear/game-screenshot/Screen01.webp", caption: "Opening Door Cinematic" }
+        { url: "media/games/stillhear/game-screenshot/Screen03.webp", caption: "Puzzle Traps" },
+        { url: "media/games/stillhear/game-screenshot/Screen04.webp", caption: "Opening Door Cinematic" },
+        { url: "media/games/stillhear/game-screenshot/Screen05.webp", caption: "Flower Field Enviroment" }  
       ]
     },
     { type: "text", tag: "h3", content: "Character Design: Keepo" },
