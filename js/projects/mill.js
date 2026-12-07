@@ -5,19 +5,19 @@ window.projectsData = window.projectsData || [];
 window.projectsData.push({
   id: 10,
   order: 1,
-  slug: "mulino",
-  title: "Mulino",
+  slug: "mill",
+  title: "Mill",
   category: "env", // env, creature, character, game, B2B, jam
   categoryLabel: "Environment Design",
   software: "Maya, ZBrush, Substance Painter, Unreal Engine 5",
-  coverImage: "media/environments/mulino/card.webp", // copertina della card (16:10, 960x600)
+  coverImage: "media/environments/mill/card.webp", // copertina della card (16:10, 960x600)
   description: "A stylized, hand-painted 3D environment based on an original concept by Lok Du: a small watermill tower standing on a sandy island, surrounded by soft pastel cacti and the open sea.",
 
   contentBlocks: [
     {
       type: "video",
-      url: "media/environments/mulino/showcase.mp4",
-      poster: "media/environments/mulino/cover.webp",
+      url: "media/environments/mill/showcase.mp4",
+      poster: "media/environments/mill/cover.webp",
       caption: "Real-time showcase in Unreal Engine 5. Original concept by Lok Du.",
       autoplay: true
     },
@@ -33,8 +33,8 @@ window.projectsData.push({
     },
     {
       type: "video",
-      url: "media/environments/mulino/timelapse.mp4",
-      poster: "media/environments/mulino/timelapse-poster.webp",
+      url: "media/environments/mill/timelapse.mp4",
+      poster: "media/environments/mill/timelapse-poster.webp",
       caption: "Build timelapse: from blockout to final lighting.",
       autoplay: true
     },
@@ -43,9 +43,9 @@ window.projectsData.push({
       type: "image-grid",
       fit: "contain",
       images: [
-        { url: "media/environments/mulino/BaseColor.webp", caption: "Base Color" },
-        { url: "media/environments/mulino/Topology.webp", caption: "Topology" },
-        { url: "media/environments/mulino/Normal.webp", caption: "Normal" }
+        { url: "media/environments/mill/BaseColor.webp", caption: "Base Color" },
+        { url: "media/environments/mill/Topology.webp", caption: "Topology" },
+        { url: "media/environments/mill/Normal.webp", caption: "Normal" }
       ]
     },
 
@@ -53,10 +53,10 @@ window.projectsData.push({
     {
       type: "carousel",
       images: [
-        { url: "media/environments/mulino/CloseUp01.webp", caption: "Close-up 1" },
-        { url: "media/environments/mulino/CloseUp02.webp", caption: "Close-up 2" },
-        { url: "media/environments/mulino/CloseUp03.webp", caption: "Close-up 3" },
-        { url: "media/environments/mulino/CloseUp04.webp", caption: "Close-up 4" }
+        { url: "media/environments/mill/CloseUp01.webp", caption: "Close-up 1" },
+        { url: "media/environments/mill/CloseUp02.webp", caption: "Close-up 2" },
+        { url: "media/environments/mill/CloseUp03.webp", caption: "Close-up 3" },
+        { url: "media/environments/mill/CloseUp04.webp", caption: "Close-up 4" }
       ]
     },
 
@@ -65,17 +65,17 @@ window.projectsData.push({
       type: "image-grid",
       fit: "contain",
       images: [
-        { url: "media/environments/mulino/Lighting01.webp", caption: "Morning Test" },
-        { url: "media/environments/mulino/Lighting02.webp", caption: "Sunset Test" },
-        { url: "media/environments/mulino/Lighting03.webp", caption: "Night Test" }
+        { url: "media/environments/mill/Lighting01.webp", caption: "Morning Test" },
+        { url: "media/environments/mill/Lighting02.webp", caption: "Sunset Test" },
+        { url: "media/environments/mill/Lighting03.webp", caption: "Night Test" }
       ]
     },
 
     { type: "text", tag: "h3", content: "Interactive 3D Preview" },
     {
       type: "marmoset",
-      url: "media/environments/mulino/mulino.mview",
-      poster: "media/environments/mulino/cover.webp",
+      url: "media/environments/mill/mill.mview",
+      poster: "media/environments/mill/cover.webp",
       height: "550px"
     },
 
